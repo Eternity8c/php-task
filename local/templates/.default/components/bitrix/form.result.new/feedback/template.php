@@ -8,16 +8,22 @@ if ($arResult["isFormErrors"] == "Y") {
 ?>
 
 <? if ($arResult["isFormNote"] != "Y"): ?>
-    <div class="form">
+    <div class="content-form">
         <?= $arResult["FORM_HEADER"] ?>
         <? foreach ($arResult["QUESTIONS"] as $sid => $arItem): ?>
-            <label>
-                <?= $arItem["CAPTION"] ?><? if ($arItem["REQUIRED"] == "Y"): ?> <?= $arResult["REQUIRED_SIGN"] ?><? endif ?>
-                <?= $arItem["HTML_CODE"] ?>
-            </label>
-            <? if (isset($arResult["FORM_ERRORS"][$sid])): ?>
-                <span class="field-error"><?= $arResult["FORM_ERRORS"][$sid] ?></span>
-            <? endif ?>
+            <div class="field">
+                <label class="field-title">
+                    <?= $arItem["CAPTION"] ?><? if ($arItem["REQUIRED"] == "Y"): ?> <?= $arResult["REQUIRED_SIGN"] ?><? endif ?>
+                </label>
+                <div class="form-input">
+                    <?= $arItem["HTML_CODE"] ?>
+                </div>
+                <? if (isset($arResult["FORM_ERRORS"][$sid])): ?>
+                    <div class="errortext">
+                        <?= $arResult["FORM_ERRORS"][$sid] ?>
+                    </div>
+                <? endif ?>
+            </div>
         <? endforeach ?>
         <?= $arResult["SUBMIT_BUTTON"] ?>
         <?= $arResult["FORM_FOOTER"] ?>
